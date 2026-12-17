@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="my">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bitcoin ကုန်သွယ်မှတ်တမ်း</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+    <main class="page">
+      <header class="hero">
+        <p class="brand">Bitcoin Ledger</p>
+        <h1>Bitcoin ကုန်သွယ်မှတ်တမ်း</h1>
+        <p class="lede">
+          ဝယ်ဈေး၊ ဝယ်ငွေ ($) နှင့် ရောင်းငွေ ($) ကို မှတ်ပြီး အမြတ်/အရှုံးကို တွက်ပေးသည်။
+        </p>
+      </header>
+
+      <section class="panel summary-panel" aria-labelledby="summary-title">
+        <div class="panel-head">
+          <h2 id="summary-title">စုစုပေါင်း အမြတ် / အရှုံး</h2>
+          <button type="button" id="refresh-btn" class="ghost-btn">ဈေးနှုန်း ပြန်ယူမည်</button>
+        </div>
+        <p class="price-line">
+          လက်ရှိ BTC ဈေး:
+          <strong id="btc-price">—</strong>
+          <span id="price-meta" class="muted"></span>
+        </p>
+        <div class="totals" id="totals">
+          <div>
+            <span class="label">စုစုပေါင်း P&amp;L</span>
+            <span class="value" id="total-pnl">$0.00</span>
+          </div>
+          <div>
+            <span class="label">ရရှိပြီး P&amp;L</span>
+            <span class="value" id="realized-pnl">$0.00</span>
+          </div>
+          <div>
+            <span class="label">မရရှိသေးသော P&amp;L</span>
+            <span class="value" id="unrealized-pnl">$0.00</span>
+          </div>
+          <div>
+            <span class="label">ကျန်ရှိ ဝယ်ငွေ</span>
+            <span class="value" id="remaining-usd">$0.00</span>
+          </div>
+        </div>
+        <p id="status-msg" class="status" role="status"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="add-title">
+        <h2 id="add-title">ဝယ်ယူမှု မှတ်မည်</h2>
+        <form id="buy-form" class="form-grid">
+          <label>
+            ဝယ်ဈေး (၁ BTC = USD)
+            <input name="buyPrice" type="number" min="0" step="any" required placeholder="ဥပမာ 95000" />
+          </label>
+          <label>
+            ဝယ်ငွေ ($)
+            <input name="buyUsd" type="number" min="0" step="any" required placeholder="ဥပမာ 30" />
+          </label>
+          <label>
+            ဝယ်ရက်
+            <input name="boughtAt" type="date" />
+          </label>
+          <label class="full">
+            မှတ်ချက်
+            <input name="note" type="text" placeholder="ရွေးချယ်နိုင်သည်" />
+          </label>
+          <button type="submit" class="primary-btn">မှတ်မည်</button>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="trades-title">
+        <h2 id="trades-title">မှတ်တမ်းများ</h2>
+        <p class="hint">
+          <strong>ရောင်းငွေ ($) အဓိပ္ပာယ်:</strong>
+          မူလ ဝယ်ငွေထဲမှ ပိတ်မည့် ဒေါ်လာ ပမာဏ။
+          ဥပမာ — $30 ဝယ်ထားပြီး $10 ရောင်းလျှင် ရောင်းငွေနေရာတွင် <code>10</code> ထည့်ပါ။
+          (လက်ရှိ ဈေးတန်ဖိုး $10 မဟုတ်ပါ။)
+        </p>
+        <div id="trades" class="trades"></div>
+        <p id="empty-state" class="empty">မှတ်တမ်း မရှိသေးပါ။ အပေါ်မှ ဝယ်ယူမှု ထည့်ပါ။</p>
+      </section>
+    </main>
+
+    <dialog id="sell-dialog">
+      <form method="dialog" id="sell-form" class="dialog-form">
+        <h3>တစ်စိတ်တစ်ပိုင်း / အပြည့် ရောင်းမည်</h3>
+        <p id="sell-context" class="muted"></p>
+        <label>
+          ရောင်းငွေ ($) — မူလ ဝယ်ငွေထဲမှ
+          <input name="sellUsd" type="number" min="0" step="any" required />
+        </label>
+        <label>
+          ရောင်းဈေး (၁ BTC = USD)
+          <input name="sellPrice" type="number" min="0" step="any" required />
+        </label>
+        <label>
+          ရောင်းရက်
+          <input name="soldAt" type="date" />
+        </label>
+        <label>
+          မှတ်ချက်
+          <input name="note" type="text" />
+        </label>
+        <input type="hidden" name="tradeId" />
+        <div class="dialog-actions">
+          <button type="submit" value="cancel" class="ghost-btn">ပယ်ဖျက်</button>
+          <button type="submit" value="confirm" class="primary-btn">ရောင်းမည်</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
